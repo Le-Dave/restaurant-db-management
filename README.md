@@ -1,265 +1,265 @@
-# 📘 מערכת ניהול מסעדה
+# 📘 Restaurant Management System
 
-**מחלקה:** ניהול תפריט
-
----
-
-## 👨‍💻 מחברים
-
-- **דוד נחום** - ת.ז: 341106573
-- **נריה הורנצ'יק** - ת.ז: 208729327
-
-## 🏢 תחום הפרויקט
-
-- **מערכת:** מערכת ניהול מסעדה
-- **יחידה:** מחלקת ניהול תפריט
+**Department:** Menu Management
 
 ---
 
-## 📌 תוכן עניינים
+## 👨‍💻 Authors
 
-### שלב א': עיצוב מסד הנתונים והבסיס
+- **David Nahum**
+- **Neriya Hornchik**
 
-1.  [סקירה כללית](#-סקירה-כללית)
-2.  [ממשק המערכת](#-ממשק-המערכת)
-3.  [דיאגרמות ERD ו-DSD](#-דיאגרמות-erd-ו-dsd)
-4.  [תיאור מבנה הנתונים](#-תיאור-מבנה-הנתונים)
-5.  [החלטות עיצוב](#-החלטות-עיצוב)
-6.  [שיטות הכנסת נתונים](#-שיטות-הכנסת-נתונים)
-7.  [גיבוי ושחזור](#-גיבוי-ושחזור)
+## 🏢 Project Domain
 
-### שלב ב': שאילתות מתקדמות ושלמות נתונים
-
-8. [שאילתות SELECT השוואתיות](#-שאילתות-select-השוואתיות)
-9. [שאילתות SELECT נוספות](#-שאילתות-select-נוספות)
-10. [שאילתות DELETE](#-שאילתות-delete)
-11. [שאילתות UPDATE](#-שאילתות-update)
-12. [אילוצי מסד הנתונים ושינויים](#-אילוצי-מסד-הנתונים-ושינויים)
-13. [בקרת טרנזקציות](#-בקרת-טרנזקציות-rollback--commit)
-14. [גיבוי ושחזור - שלב ב'](#-גיבוי-ושחזור---שלב-ב)
-
-### שלב ג': אינטגרציה ומבטים
-
-15. [סקירת האינטגרציה](#-סקירת-האינטגרציה)
-16. [אלגוריתם הינדוס לאחור](#-אלגוריתם-הינדוס-לאחור)
-17. [דיאגרמות שלב ג'](#-דיאגרמות-שלב-ג)
-18. [החלטות בשלב האינטגרציה](#-החלטות-בשלב-האינטגרציה)
-19. [תהליך האינטגרציה והפקודות](#-תהליך-האינטגרציה-והפקודות)
-20. [מבטים](#-מבטים)
-21. [גיבוי - שלב ג'](#-גיבוי---שלב-ג)
-
-### שלב ד': תכנות (PL/pgSQL)
-
-22. [סקירת התכנות](#-סקירת-התכנות)
-23. [שינוי טבלאות - AlterTable](#-שינוי-טבלאות---altertable)
-24. [פונקציות](#-פונקציות)
-25. [פרוצדורות](#-פרוצדורות)
-26. [טריגרים](#-טריגרים)
-27. [תוכניות ראשיות](#-תוכניות-ראשיות)
-28. [גיבוי - שלב ד'](#-גיבוי---שלב-ד)
-
-### שלב ה': ממשק גרפי (GUI)
-
-29. [סקירת הממשק הגרפי](#-סקירת-הממשק-הגרפי)
-30. [כלים ודרך העבודה](#-כלים-ודרך-העבודה)
-31. [הוראות הפעלה](#-הוראות-הפעלה)
-32. [צילומי מסך של האפליקציה](#-צילומי-מסך-של-האפליקציה)
+- **System:** Restaurant Management System
+- **Unit:** Menu Management Department
 
 ---
 
-# 🏁 שלב א': עיצוב מסד הנתונים והבסיס
+## 📌 Table of Contents
 
-## 📃 סקירה כללית
+### Stage A: Database Design and Foundation
 
-**מחלקת ניהול התפריט** היא עמוד השדרה של תהליך העבודה התפעולי של המסעדה. המערכת מיועדת לנהל את מחזור החיים המלא של מנה, החל מהקטגוריה הרחבה שלה ועד לפרטים הטכניים הגרגורים של המתכון והמרכיבים.
+1.  [Overview](#-overview)
+2.  [System Interface](#-system-interface)
+3.  [ERD and DSD Diagrams](#-erd-and-dsd-diagrams)
+4.  [Data Structure Description](#-data-structure-description)
+5.  [Design Decisions](#-design-decisions)
+6.  [Data Insertion Methods](#-data-insertion-methods)
+7.  [Backup and Restore](#-backup-and-restore)
 
-**פונקציות מרכזיות:**
+### Stage B: Advanced Queries and Data Integrity
 
-- ארגון פריטי התפריט לקטגוריות לוגיות.
-- הגדרת מתכונים טכניים מדויקים לצוות המטבח.
-- קישור מתכונים למלאי המרכיבים למעקב עתידי.
-- שמירת רשומת ביקורת מלאה של כל שינוי (מחיר, זמינות) שנעשה בתפריט.
+8. [Comparative SELECT Queries](#-comparative-select-queries)
+9. [Additional SELECT Queries](#-additional-select-queries)
+10. [DELETE Queries](#-delete-queries)
+11. [UPDATE Queries](#-update-queries)
+12. [Database Constraints and Changes](#-database-constraints-and-changes)
+13. [Transaction Control](#-transaction-control-rollback--commit)
+14. [Backup and Restore - Stage B](#-backup-and-restore---stage-b)
 
----
+### Stage C: Integration and Views
 
-## 🖥 ממשק המערכת
+15. [Integration Overview](#-integration-overview)
+16. [Reverse Engineering Algorithm](#-reverse-engineering-algorithm)
+17. [Stage C Diagrams](#-stage-c-diagrams)
+18. [Integration Decisions](#-integration-decisions)
+19. [Integration Process and Commands](#-integration-process-and-commands)
+20. [Views](#-views)
+21. [Backup - Stage C](#-backup---stage-c)
 
-_נוצר באמצעות Google AI Studio_
+### Stage D: Programming (PL/pgSQL)
 
-להלן מסכי הרעיון המייצגים את עיצוב "מלמעלה למטה" של האפליקציה:
+22. [Programming Overview](#-programming-overview)
+23. [Table Changes - AlterTable](#-table-changes---altertable)
+24. [Functions](#-functions)
+25. [Procedures](#-procedures)
+26. [Triggers](#-triggers)
+27. [Main Programs](#-main-programs)
+28. [Backup - Stage D](#-backup---stage-d)
 
-**לוח בקרה**
+### Stage E: Graphical User Interface (GUI)
 
-![מסך אפליקציה 1](./Stage%20A/Screenshots/App1.png)
-
-**ניהול תפריט**
-
-![מסך אפליקציה 2](./Stage%20A/Screenshots/App2.png)
-
-**תצוגת תפריט חי**
-
-![מסך אפליקציה 3](./Stage%20A/Screenshots/App3.png)
-
-**ניתוח תפריט**
-
-![מסך אפליקציה 4](./Stage%20A/Screenshots/App4.png)
-
-### 🔗 אב-טיפוס אינטראקטיבי
-
-ניתן לגשת לעיצוב האפליקציה האינטראקטיבי שנוצר ב-Google AI Studio דרך הקישור הבא:
-[**צפייה באב-טיפוס האינטראקטיבי לניהול תפריט**](https://aistudio.google.com/apps/fea1348c-0085-43f5-a3fc-40957a48e11b?showPreview=true&showAssistant=true)
-
----
-
-## 📂 דיאגרמות ERD ו-DSD
-
-### ERD (דיאגרמת קשרי ישויות)
-
-ה-ERD מציג את הישויות הלוגיות הרעיוניות ואת הקשרים ביניהן.
-
-![דיאגרמת ERD](./Stage%20A/ERD%20Menu%20Managment%20Department%205786.png)
-
-### DSD (דיאגרמת סכמת נתונים)
-
-ה-DSD (סכמה רלציונית) מציג את מבני הטבלאות הפיזיות, כולל מפתחות ראשיים וזרים.
-
-![דיאגרמת DSD](./Stage%20A/DSD%20Menu%20Managment%20Department%205786-Relational%20Schema.png)
+29. [GUI Overview](#-gui-overview)
+30. [Tools and Approach](#-tools-and-approach)
+31. [Running Instructions](#-running-instructions)
+32. [Application Screenshots](#-application-screenshots)
 
 ---
 
-## 🗃 תיאור מבנה הנתונים
+# 🏁 Stage A: Database Design and Foundation
 
-מסד הנתונים מורכב מ-**6 טבלאות** שתוכננו לטפל בכל דבר החל מארגון תפריט ברמה גבוהה ועד למדידות מרכיבים גרגוריות.
+## 📃 Overview
 
-### 1. MENU_CATEGORY (קטגוריית תפריט)
+The **Menu Management Department** is the backbone of the restaurant's operational workflow. The system is designed to manage the full lifecycle of a dish, from its broad category down to the granular technical details of its recipe and ingredients.
 
-טבלה זו משמשת כמבנה הארגוני הראשי של התפריט.
+**Core Functions:**
 
-- **category_id (מפתח ראשי):** מספר שלם ייחודי עם קידום אוטומטי (Serial) המזהה כל קטגוריה.
-- **category_name (שם קטגוריה):** שם תיאורי ייחודי (למשל, 'מנות עיקריות', 'משקאות').
-  - _אילוץ:_ חייב להיות ייחודי ולהכיל לפחות 2 תווים.
-- **description (תיאור - אופציונלי):** טקסט קצר המתאר את תכולת הקטגוריה.
-
-### 2. INGREDIENT (מרכיב)
-
-מייצג את חומרי הגלם הזמינים במחסן המסעדה.
-
-- **ingredient_id (מפתח ראשי):** מזהה ייחודי לכל מרכיב גולמי.
-- **ingredient_name (שם מרכיב):** שם המרכיב (למשל, 'מלח ים', 'קמח אורגני').
-  - _אילוץ:_ חייב להיות ייחודי למניעת כפילויות במלאי.
-- **unit (יחידת מידה):** יחידת המידה הסטנדרטית עבור מרכיב זה (למשל, 'ק"ג', 'גרם', 'ליטר', 'יחידות').
-
-### 3. MENU_ITEM (פריט תפריט)
-
-הישות המרכזית של המערכת, המייצגת את המנות הנמכרות ללקוחות.
-
-- **menu_item_id (מפתח ראשי):** מזהה ייחודי לכל מנה.
-- **item_name (שם פריט):** השם המסחרי של המנה.
-  - _אילוץ:_ חייב להיות ייחודי.
-- **price (מחיר):** מחיר המכירה של הפריט.
-  - _אילוץ:_ חייב להיות גדול מ-0.
-- **description (תיאור - אופציונלי):** תיאור מסחרי להצגה בתפריט.
-- **is_available (זמין):** דגל בוליאני המציין אם המנה ניתנת להזמנה כרגע.
-- **added_date (תאריך הוספה):** התאריך שבו הפריט הוצג לראשונה בתפריט.
-  - _אילוץ:_ לא יכול להיות תאריך עתידי (<= תאריך נוכחי).
-- **calories (קלוריות - אופציונלי):** ערך קלורי כולל למידע תזונתי.
-  - _אילוץ:_ חייב להיות גדול מ-0 או שווה לו.
-- **category_id (מפתח זר):** מקשר את הפריט לקטגוריה האב שלו.
-
-### 4. RECIPE (מתכון)
-
-הרחבה של פריט התפריט המספקת נתוני בישול טכניים.
-
-- **recipe_id (מפתח ראשי):** מזהה ייחודי למתכון.
-- **instructions (הוראות):** הוראות הכנה מפורטות שלב-אחר-שלב.
-  - _אילוץ:_ חייב להכיל לפחות 10 תווים להבטחת פירוט מספק.
-- **menu_item_id (מפתח זר/ייחודי):** מקשר את המתכון לפריט תפריט אחד בדיוק, ושומר על **קשר 1:1**.
-
-### 5. RECIPE_INGREDIENT (מרכיב במתכון)
-
-טבלה אסוציאטיבית המגדירה את ההרכב הספציפי של כל מתכון. טבלה זו מאפשרת את קשר רבים-לרבים בין מתכונים למרכיבים.
-
-- **recipe_ingredient_id (מפתח ראשי):** מזהה ייחודי לכל שורה בהרכב.
-- **quantity (כמות):** הכמות המדויקת של המרכיב הנדרשת למתכון.
-  - _אילוץ:_ חייבת להיות גדולה מ-0.
-- **recipe_id (מפתח זר):** הפניה למתכון המורכב.
-- **ingredient_id (מפתח זר):** הפניה למרכיב הגולמי המשמש.
-
-### 6. MENU_CHANGE_LOG (יומן שינויי תפריט)
-
-טבלת ביקורת למעקב אחר כל השינויים המנהלתיים שנעשו בתפריט לאורך זמן.
-
-- **change_id (מפתח ראשי):** מזהה ייחודי לרשומת היומן.
-- **change_description (תיאור שינוי - אופציונלי):** הסבר על מה שהשתנה (למשל, 'עדכון מחיר', 'תיקון שם').
-- **change_date (תאריך שינוי):** חותמת זמן של מועד ביצוע השינוי.
-- **menu_item_id (מפתח זר):** הפניה לפריט התפריט הספציפי שהשתנה.
+- Organize menu items into logical categories.
+- Define precise technical recipes for the kitchen staff.
+- Link recipes to the ingredient inventory for future tracking.
+- Keep a full audit record of every change (price, availability) made to the menu.
 
 ---
 
-## 🧠 החלטות עיצוב
+## 🖥️ System Interface
 
-- **נרמול 3NF:** הסכמה מנורמלת במלואה לצורה הנורמלית השלישית למניעת כפילויות נתונים והבטחת שלמות.
-- **קשרים מזהים:** השתמשנו בקשרים מזהים עבור `Recipe` ו-`Log` מכיוון שאינם יכולים להתקיים ללא `Menu_Item` אב.
-- **שלמות נתונים:** יישמנו אילוצי `CHECK` על מחיר (>0), קלוריות (>=0) וכמות (>0) למניעת שגיאות הזנת נתונים לוגיות.
-- **מעקב זמני:** כללנו `added_date` ו-`change_date` לעמידה בדרישה לתכונות תאריך משמעותיות.
+_Built with Google AI Studio_
 
----
+Below are the concept screens representing the "top-down" design of the application:
 
-## 📥 שיטות הכנסת נתונים
+**Dashboard**
 
-מסד הנתונים אוכלס ביותר מ-**41,000 רשומות** באמצעות שלוש שיטות שונות:
+![App Screen 1](./Stage%20A/Screenshots/App1.png)
 
-### ✅ שיטה א': Mockaroo (סקריפטי SQL)
+**Menu Management**
 
-שימש ליצירת 500 רשומות ריאליסטיות לקטגוריות, פריטי תפריט ומתכונים.
+![App Screen 2](./Stage%20A/Screenshots/App2.png)
 
-![צילום מסך Mockaroo](./Stage%20A/Screenshots/Mockaroo.png)
+**Live Menu View**
 
-![צילום מסך Mockaroo](./Stage%20A/Screenshots/Mockaroo_pgAdmin.png)
+![App Screen 3](./Stage%20A/Screenshots/App3.png)
 
-### ✅ שיטה ב': ייבוא נתונים (CSV)
+**Menu Analytics**
 
-טבלת `Ingredient` אוכלסה על ידי ייבוא קובץ `ingredients.csv` חיצוני באמצעות כלי הייבוא של pgAdmin.
+![App Screen 4](./Stage%20A/Screenshots/App4.png)
 
-![ייבוא pgAdmin](./Stage%20A/Screenshots/Ingredient_csv.png)
+### 🔗 Interactive Prototype
 
-![ייבוא pgAdmin](./Stage%20A/Screenshots/Ingredient_csv_IMPORT.png)
-
-### ✅ שיטה ג': סקריפט Python
-
-פותח סקריפט Python מותאם אישית ליצירת נתונים בנפח גבוה (**20,000 שורות כל אחד**) עבור טבלאות האסוציאציה ויומן הביקורת.
-
-![הרצת Python](./Stage%20A/Screenshots/PythonScript.png)
-
-![הרצת Python](./Stage%20A/Screenshots/PythonScript_pgAdmin.png)
+The interactive application design built in Google AI Studio is accessible via the following link:
+[**View the interactive Menu Management prototype**](https://aistudio.google.com/apps/fea1348c-0085-43f5-a3fc-40957a48e11b?showPreview=true&showAssistant=true)
 
 ---
 
-## 💾 גיבוי ושחזור
+## 📂 ERD and DSD Diagrams
 
-להבטחת בטיחות הפרויקט ונייידותו, בוצע גיבוי מלא של מסד הנתונים ונבדק.
+### ERD (Entity-Relationship Diagram)
 
-1.  **תהליך הגיבוי:** נוצר ארכיון `.tar` דחוס.
+The ERD represents the conceptual logical entities and the relationships between them.
 
-![הצלחת גיבוי](./Stage%20A/Screenshots/Backup.png)
+![ERD Diagram](./Stage%20A/ERD%20Menu%20Managment%20Department%205786.png)
 
-2.  **בדיקת שחזור:** הגיבוי שוחזר בהצלחה למסד נתונים חדש בשם `DB_Test_Restore`.
+### DSD (Data Schema Diagram)
 
-![אימות שחזור](./Stage%20A/Screenshots/Restore.png)
+The DSD (relational schema) shows the physical table structures, including primary and foreign keys.
+
+![DSD Diagram](./Stage%20A/DSD%20Menu%20Managment%20Department%205786-Relational%20Schema.png)
 
 ---
 
-# 🚀 שלב ב': שאילתות מתקדמות ושלמות נתונים
+## 🗃️ Data Structure Description
 
-## 🔍 שאילתות SELECT השוואתיות
+The database consists of **6 tables** designed to handle everything from high-level menu organization down to granular ingredient measurements.
 
-_ביצוע שאילתות בשתי גרסאות לניתוח ביצועים._
+### 1. MENU_CATEGORY
 
-### שאילתה 1: פריטים שנוספו ב-2024 עם שמות קטגוריות
+This table serves as the top-level organizational structure of the menu.
 
-**מה היא עושה:** שאילתה זו מזהה את כל המנות שהוצגו במהלך שנת 2024. היא מחלצת את השנה מ-`added_date` ומבצעת join להצגת שם הקטגוריה במקום מזהה מספרי.
+- **category_id (Primary Key):** auto-incremented unique integer (Serial) identifying each category.
+- **category_name:** unique descriptive name (e.g., 'Main Courses', 'Beverages').
+  - _Constraint:_ must be unique and contain at least 2 characters.
+- **description (Optional):** short text describing the category contents.
 
-**גרסה א' (JOIN):**
+### 2. INGREDIENT
+
+Represents the raw materials available in the restaurant's inventory.
+
+- **ingredient_id (Primary Key):** unique identifier for each raw ingredient.
+- **ingredient_name:** ingredient name (e.g., 'Sea Salt', 'Organic Flour').
+  - _Constraint:_ must be unique to prevent inventory duplicates.
+- **unit:** standard measurement unit for this ingredient (e.g., 'kg', 'grams', 'liters', 'pieces').
+
+### 3. MENU_ITEM
+
+The central entity of the system, representing the dishes sold to customers.
+
+- **menu_item_id (Primary Key):** unique identifier for each dish.
+- **item_name:** commercial name of the dish.
+  - _Constraint:_ must be unique.
+- **price:** item selling price.
+  - _Constraint:_ must be greater than 0.
+- **description (Optional):** commercial description to be shown on the menu.
+- **is_available:** boolean flag indicating whether the dish is currently orderable.
+- **added_date:** date the item was first put on the menu.
+  - _Constraint:_ cannot be in the future (<= current date).
+- **calories (Optional):** total caloric value for nutritional info.
+  - _Constraint:_ must be greater than or equal to 0.
+- **category_id (Foreign Key):** links the item to its parent category.
+
+### 4. RECIPE
+
+An extension of a menu item providing the technical cooking data.
+
+- **recipe_id (Primary Key):** unique identifier for the recipe.
+- **instructions:** detailed step-by-step preparation instructions.
+  - _Constraint:_ must contain at least 10 characters to ensure sufficient detail.
+- **menu_item_id (Foreign Key / Unique):** links the recipe to exactly one menu item, maintaining a **1:1 relationship**.
+
+### 5. RECIPE_INGREDIENT
+
+An associative table that defines the specific composition of each recipe. It enables the many-to-many relationship between recipes and ingredients.
+
+- **recipe_ingredient_id (Primary Key):** unique identifier for each composition row.
+- **quantity:** exact ingredient quantity needed for the recipe.
+  - _Constraint:_ must be greater than 0.
+- **recipe_id (Foreign Key):** reference to the composed recipe.
+- **ingredient_id (Foreign Key):** reference to the raw ingredient used.
+
+### 6. MENU_CHANGE_LOG
+
+An audit table tracking every administrative change made to the menu over time.
+
+- **change_id (Primary Key):** unique identifier for the log record.
+- **change_description (Optional):** explanation of what changed (e.g., 'Price update', 'Name fix').
+- **change_date:** timestamp of when the change was made.
+- **menu_item_id (Foreign Key):** reference to the specific menu item that changed.
+
+---
+
+## 🧠 Design Decisions
+
+- **3NF Normalization:** the schema is fully normalized to third normal form to prevent data duplication and ensure integrity.
+- **Identifying relationships:** we used identifying relationships for `Recipe` and `Log` because they cannot exist without a parent `Menu_Item`.
+- **Data integrity:** we implemented `CHECK` constraints on price (>0), calories (>=0) and quantity (>0) to prevent logical data-entry errors.
+- **Temporal tracking:** we included `added_date` and `change_date` to satisfy the requirement for meaningful date attributes.
+
+---
+
+## 📥 Data Insertion Methods
+
+The database was populated with more than **41,000 records** using three different methods:
+
+### ✅ Method A: Mockaroo (SQL scripts)
+
+Used to generate 500 realistic records for categories, menu items and recipes.
+
+![Mockaroo screenshot](./Stage%20A/Screenshots/Mockaroo.png)
+
+![Mockaroo screenshot](./Stage%20A/Screenshots/Mockaroo_pgAdmin.png)
+
+### ✅ Method B: Data import (CSV)
+
+The `Ingredient` table was populated by importing an external `ingredients.csv` file using pgAdmin's import tool.
+
+![pgAdmin import](./Stage%20A/Screenshots/Ingredient_csv.png)
+
+![pgAdmin import](./Stage%20A/Screenshots/Ingredient_csv_IMPORT.png)
+
+### ✅ Method C: Python script
+
+A custom Python script was developed to generate high-volume data (**20,000 rows each**) for the associative table and the audit log.
+
+![Python run](./Stage%20A/Screenshots/PythonScript.png)
+
+![Python run](./Stage%20A/Screenshots/PythonScript_pgAdmin.png)
+
+---
+
+## 💾 Backup and Restore
+
+To ensure project safety and portability, a full database backup was performed and tested.
+
+1.  **Backup process:** a compressed `.tar` archive was created.
+
+![Backup success](./Stage%20A/Screenshots/Backup.png)
+
+2.  **Restore test:** the backup was successfully restored to a new database named `DB_Test_Restore`.
+
+![Restore verification](./Stage%20A/Screenshots/Restore.png)
+
+---
+
+# 🚀 Stage B: Advanced Queries and Data Integrity
+
+## 🔍 Comparative SELECT Queries
+
+_Running each query in two versions for performance analysis._
+
+### Query 1: Items added in 2024 with category names
+
+**What it does:** this query identifies every dish introduced during 2024. It extracts the year from `added_date` and joins to show the category name instead of a numeric id.
+
+**Version A (JOIN):**
 
 ```sql
 SELECT mi.item_name, mi.price, mc.category_name, EXTRACT(YEAR FROM mi.added_date) AS year_added
@@ -268,9 +268,9 @@ JOIN MENU_CATEGORY mc ON mi.category_id = mc.category_id
 WHERE EXTRACT(YEAR FROM mi.added_date) = 2024;
 ```
 
-![תוצאת שאילתה 1](./Stage%20B/Screenshots/Select_1_VersA.png)
+![Query 1 result](./Stage%20B/Screenshots/Select_1_VersA.png)
 
-**גרסה ב' (תת-שאילתה סקלרית):**
+**Version B (scalar subquery):**
 
 ```sql
 SELECT item_name, price,
@@ -280,15 +280,15 @@ FROM MENU_ITEM mi
 WHERE EXTRACT(YEAR FROM added_date) = 2024;
 ```
 
-![תוצאת שאילתה 1](./Stage%20B/Screenshots/Select_1_VersB.png)
+![Query 1 result](./Stage%20B/Screenshots/Select_1_VersB.png)
 
-**השוואת יעילות:** **גרסה א' (JOIN)** יעילה יותר. ב-PostgreSQL, JOIN מאפשר למייעל להשתמש באלגוריתמי "Hash Join" לעיבוד הטבלאות במעבר אחד. גרסה ב' משתמשת ב"תת-שאילתה סקלרית", המאלצת את המנוע לבצע חיפוש נפרד לכל שורה בטבלת פריטי התפריט, מה שגורם לביצועים ירודים ככל שנפח הנתונים גדל.
+**Efficiency comparison:** **Version A (JOIN)** is more efficient. In PostgreSQL, JOIN lets the optimizer use a "Hash Join" algorithm to process both tables in a single pass. Version B uses a "scalar subquery", forcing the engine to perform a separate lookup for every row in the menu_item table — performance degrades as data volume grows.
 
-### שאילתה 2: מרכיבים המשמשים ביותר מ-20 מתכונים
+### Query 2: Ingredients used in more than 20 recipes
 
-**מה היא עושה:** שאילתה זו סורקת את טבלת RECIPE_INGREDIENT בת 20,000 השורות כדי למצוא מרכיבים "בשימוש גבוה" שגמישים מספיק לשימוש ביותר מ-20 מנות שונות.
+**What it does:** this query scans the 20,000-row RECIPE_INGREDIENT table to find "high-use" ingredients flexible enough to appear in more than 20 different dishes.
 
-**גרסה א' (GROUP BY / HAVING):**
+**Version A (GROUP BY / HAVING):**
 
 ```sql
 SELECT i.ingredient_name, i.unit, COUNT(ri.recipe_id) AS total_recipes
@@ -298,9 +298,9 @@ GROUP BY i.ingredient_name, i.unit
 HAVING COUNT(ri.recipe_id) > 20;
 ```
 
-![תוצאת שאילתה 2](./Stage%20B/Screenshots/Select_2_VersA.png)
+![Query 2 result](./Stage%20B/Screenshots/Select_2_VersA.png)
 
-**גרסה ב' (תת-שאילתה סקלרית):**
+**Version B (scalar subquery):**
 
 ```sql
 SELECT i.ingredient_name, i.unit,
@@ -309,15 +309,15 @@ FROM INGREDIENT i
 WHERE (SELECT COUNT(*) FROM RECIPE_INGREDIENT ri WHERE ri.ingredient_id = i.ingredient_id) > 20;
 ```
 
-![תוצאת שאילתה 2](./Stage%20B/Screenshots/Select_2_VersB.png)
+![Query 2 result](./Stage%20B/Screenshots/Select_2_VersB.png)
 
-**השוואת יעילות:** **גרסה א' (GROUP BY / HAVING)** עדיפה כי היא משתמשת ב"Hash Aggregation", סורקת את הטבלה האסוציאטיבית פעם אחת בלבד לספירת כל המופעים. גרסה ב' מבצעת חישוב הספירה פעמיים לכל שורה (פעם עבור ה-SELECT ופעם עבור ה-WHERE), מה שמוביל לכפילות עצומה.
+**Efficiency comparison:** **Version A (GROUP BY / HAVING)** is preferable because it uses "Hash Aggregation", scanning the associative table only once to count every occurrence. Version B computes the count twice per row (once for the SELECT and once for the WHERE), leading to massive duplication.
 
-### שאילתה 3: פריטים במחיר מעל הממוצע בקטגוריה שלהם
+### Query 3: Items priced above the average in their category
 
-**מה היא עושה:** כלי לניתוח עסקי למציאת פריטים יקרים יחסית לעמיתיהם. היא מחשבת את המחיר הממוצע של כל קטגוריה ומסננת מנות העולות על ערך זה.
+**What it does:** a business-analysis tool to find items that are expensive relative to their peers. It computes the average price of each category and filters dishes that exceed that value.
 
-**גרסה א' (טבלה נגזרת + JOIN):**
+**Version A (derived table + JOIN):**
 
 ```sql
 SELECT mi.item_name, mi.price, ROUND(sub.avg_cat_price, 2) AS category_average
@@ -327,9 +327,9 @@ JOIN (SELECT category_id, AVG(price) AS avg_cat_price FROM MENU_ITEM GROUP BY ca
 WHERE mi.price > sub.avg_cat_price;
 ```
 
-![תוצאת שאילתה 3](./Stage%20B/Screenshots/Select_3_VersA.png)
+![Query 3 result](./Stage%20B/Screenshots/Select_3_VersA.png)
 
-**גרסה ב' (תת-שאילתה סקלרית):**
+**Version B (scalar subquery):**
 
 ```sql
 SELECT mi.item_name, mi.price,
@@ -338,15 +338,15 @@ FROM MENU_ITEM mi
 WHERE mi.price > (SELECT AVG(price) FROM MENU_ITEM mi3 WHERE mi3.category_id = mi.category_id);
 ```
 
-![תוצאת שאילתה 3](./Stage%20B/Screenshots/Select_3_VersB.png)
+![Query 3 result](./Stage%20B/Screenshots/Select_3_VersB.png)
 
-**השוואת יעילות:** **גרסה א' (טבלה נגזרת + JOIN)** יעילה מאוד כי היא מחשבת את הממוצע עבור כל אחת מ-500 הקטגוריות פעם אחת בדיוק. גרסה ב' בעלת מורכבות O(N²), כי היא מפעילה סריקה מלאה וחישוב ממוצע לכל מנה בנפרד, שהוא ביצועי ביותר.
+**Efficiency comparison:** **Version A (derived table + JOIN)** is very efficient because it computes the average for each of the 500 categories exactly once. Version B is O(N²), running a full scan and average computation per dish — the worst-performing option.
 
-### שאילתה 4: פריטים סטטיים ב-2026 (ללא שינויים)
+### Query 4: Static items in 2026 (no changes)
 
-**מה היא עושה:** שאילתה זו מזהה מנות שהיו יציבות ולא עברו שינויי מחיר או זמינות במהלך שנת 2026 על ידי בדיקת היעדר רשומות יומן.
+**What it does:** this query identifies dishes that were stable and underwent no price or availability changes during 2026, by checking the absence of log records.
 
-**גרסה א' (NOT EXISTS):**
+**Version A (NOT EXISTS):**
 
 ```sql
 SELECT mi.item_name, mi.added_date, mi.price
@@ -359,9 +359,9 @@ WHERE NOT EXISTS (
 );
 ```
 
-![תוצאת שאילתה 4](./Stage%20B/Screenshots/Select_4_VersA.png)
+![Query 4 result](./Stage%20B/Screenshots/Select_4_VersA.png)
 
-**גרסה ב' (LEFT JOIN / IS NULL):**
+**Version B (LEFT JOIN / IS NULL):**
 
 ```sql
 SELECT mi.item_name, mi.added_date, mi.price
@@ -371,17 +371,17 @@ LEFT JOIN MENU_CHANGE_LOG mcl ON mi.menu_item_id = mcl.menu_item_id
 WHERE mcl.change_id IS NULL;
 ```
 
-![תוצאת שאילתה 4](./Stage%20B/Screenshots/Select_4_VersB.png)
+![Query 4 result](./Stage%20B/Screenshots/Select_4_VersB.png)
 
-**השוואת יעילות:** **גרסה א' (NOT EXISTS)** מהירה יותר ב-PostgreSQL כי היא משתמשת בלוגיקת "Anti-Join". המנוע מפסיק לחפש פריט ספציפי ברגע שמוצאת עבורו רשומת יומן ראשונה מ-2026. גרסה ב' חייבת להצטרף לכל הפריטים עם כל הרשומות תחילה לפני הסינון, תוך שימוש בזיכרון ומעבד רב יותר.
+**Efficiency comparison:** **Version A (NOT EXISTS)** is faster in PostgreSQL because it uses "Anti-Join" logic. The engine stops looking for a specific item the moment it finds its first 2026 log record. Version B must join every item with every record first and then filter, using more memory and CPU.
 
 ---
 
-## 📊 שאילתות SELECT נוספות
+## 📊 Additional SELECT Queries
 
-### שאילתה 5: סטטיסטיקות עדכון חודשיות
+### Query 5: Monthly update statistics
 
-**מה היא עושה:** סופרת את סך השינויים בתפריט שבוצעו בכל חודש בשנת 2024 כדי לעזור להנהלה להבין את התפלגות עומס העבודה.
+**What it does:** counts the total menu changes made in each month of 2024 to help management understand workload distribution.
 
 ```sql
 SELECT EXTRACT(MONTH FROM change_date) AS month_num,
@@ -393,11 +393,11 @@ GROUP BY month_num, month_name
 ORDER BY month_num;
 ```
 
-![תוצאת שאילתה 5](./Stage%20B/Screenshots/Select_5.png)
+![Query 5 result](./Stage%20B/Screenshots/Select_5.png)
 
-### שאילתה 6: גיליון טכני של השף
+### Query 6: Chef's technical sheet
 
-**מה היא עושה:** מחברת ארבע טבלאות להפקת מדריך בישול מפורט הכולל שם הפריט, הוראות הכנה, מרכיבים ספציפיים וכמויות עבור כל המנות הזולות הזמינות.
+**What it does:** joins four tables to produce a detailed cooking guide including item name, preparation instructions, specific ingredients and quantities for every cheap available dish.
 
 ```sql
 SELECT mi.item_name, r.instructions, i.ingredient_name, ri.quantity, i.unit
@@ -409,11 +409,11 @@ WHERE mi.is_available = TRUE AND mi.price < 30
 ORDER BY mi.item_name;
 ```
 
-![תוצאת שאילתה 6](./Stage%20B/Screenshots/Select_6.png)
+![Query 6 result](./Stage%20B/Screenshots/Select_6.png)
 
-### שאילתה 7: דוח קטגוריות עתירות קלוריות
+### Query 7: High-calorie categories report
 
-**מה היא עושה:** מדרגת קטגוריות תפריט לפי תכולת הקלוריות הממוצעת של המנות שלהן, ומספקת נתונים לעיצוב אפשרויות תפריט בריאותיות יותר.
+**What it does:** ranks menu categories by the average caloric content of their dishes, providing data to design healthier menu options.
 
 ```sql
 SELECT mc.category_name,
@@ -428,11 +428,11 @@ ORDER BY avg_calories DESC
 LIMIT 5;
 ```
 
-![תוצאת שאילתה 7](./Stage%20B/Screenshots/Select_7.png)
+![Query 7 result](./Stage%20B/Screenshots/Select_7.png)
 
-### שאילתה 8: ביקורת שינויי סוף שבוע
+### Query 8: Weekend changes audit
 
-**מה היא עושה:** מפרטת את כל השינויים שבוצעו בימי שישי ושבת לניטור פעילות מנהלתית בסוף שבוע ועמידה בדרישות אבטחה.
+**What it does:** lists every change made on Fridays and Saturdays to monitor weekend administrative activity and meet security requirements.
 
 ```sql
 SELECT mi.item_name, mcl.change_description,
@@ -440,72 +440,72 @@ SELECT mi.item_name, mcl.change_description,
        mcl.change_date
 FROM MENU_CHANGE_LOG mcl
 JOIN MENU_ITEM mi ON mcl.menu_item_id = mi.menu_item_id
-WHERE EXTRACT(DOW FROM mcl.change_date) IN (5, 6) -- 5=שישי, 6=שבת
+WHERE EXTRACT(DOW FROM mcl.change_date) IN (5, 6) -- 5=Friday, 6=Saturday
 ORDER BY mcl.change_date DESC;
 ```
 
-![תוצאת שאילתה 8](./Stage%20B/Screenshots/Select_8.png)
+![Query 8 result](./Stage%20B/Screenshots/Select_8.png)
 
 ---
 
-## 🗑 שאילתות DELETE
+## 🗑️ DELETE Queries
 
-### מחיקה 1: ארכוב יומן מנהלתי
+### Delete 1: Administrative log archiving
 
-**מה היא עושה:** מסירה רשומות יומן שינויים ישנות מעל שנתיים לשמירה על ביצועי מסד הנתונים ופינוי שטח אחסון.
+**What it does:** removes change-log records older than two years to keep database performance up and free storage space.
 
 ```sql
 DELETE FROM MENU_CHANGE_LOG
 WHERE change_date < CURRENT_DATE - INTERVAL '2 years';
 ```
 
-**לפני:**
+**Before:**
 
-![לפני מחיקה 1](./Stage%20B/Screenshots/Delete_1_Bef.png)
+![Before delete 1](./Stage%20B/Screenshots/Delete_1_Bef.png)
 
-**אחרי:**
+**After:**
 
-![אחרי מחיקה 1](./Stage%20B/Screenshots/Delete_1_Aft.png)
+![After delete 1](./Stage%20B/Screenshots/Delete_1_Aft.png)
 
-### מחיקה 2: ניקוי קטגוריות ריקות
+### Delete 2: Clean up empty categories
 
-**מה היא עושה:** מוחקת קטגוריות תפריט שאינן מכילות מנות כלשהן, ומבטיחה מבנה תפריט מסודר ולוגי.
+**What it does:** deletes menu categories that contain no dishes at all, ensuring an orderly and logical menu structure.
 
 ```sql
 DELETE FROM MENU_CATEGORY
 WHERE category_id NOT IN (SELECT DISTINCT category_id FROM MENU_ITEM);
 ```
 
-**לפני:**
+**Before:**
 
-![לפני מחיקה 2](./Stage%20B/Screenshots/Delete_2_Bef.png)
+![Before delete 2](./Stage%20B/Screenshots/Delete_2_Bef.png)
 
-**אחרי:**
+**After:**
 
-![אחרי מחיקה 2](./Stage%20B/Screenshots/Delete_2_Aft.png)
+![After delete 2](./Stage%20B/Screenshots/Delete_2_Aft.png)
 
-### מחיקה 3: פישוט מרכיבי מתכון
+### Delete 3: Simplify recipe ingredients
 
-**מה היא עושה:** מסירה שורות מרכיבים ממתכונים שבהן הכמות הנדרשת קטנה מ-0.005, ומפשטת גיליונות טכניים לצוות המטבח.
+**What it does:** removes ingredient rows from recipes where the required quantity is below 0.005, simplifying technical sheets for the kitchen staff.
 
 ```sql
 DELETE FROM RECIPE_INGREDIENT
 WHERE quantity < 0.005;
 ```
 
-**לפני:**
+**Before:**
 
-![לפני מחיקה 3](./Stage%20B/Screenshots/Delete_3_Bef.png)
+![Before delete 3](./Stage%20B/Screenshots/Delete_3_Bef.png)
 
-**אחרי:**
+**After:**
 
-![אחרי מחיקה 3](./Stage%20B/Screenshots/Delete_3_Aft.png)
+![After delete 3](./Stage%20B/Screenshots/Delete_3_Aft.png)
 
-## ✏ שאילתות UPDATE
+## ✏️ UPDATE Queries
 
-### עדכון 1: התאמת מחיר בגין אינפלציה בבקר
+### Update 1: Beef inflation price adjustment
 
-**מה היא עושה:** מעלה את המחיר ב-12% עבור כל המנות המכילות "בקר" כמרכיב במתכון שלהן, בתגובה לתנודות בעלויות השוק.
+**What it does:** raises the price by 12% for every dish containing "Beef" as a recipe ingredient, in response to market cost fluctuations.
 
 ```sql
 UPDATE MENU_ITEM
@@ -519,17 +519,17 @@ WHERE menu_item_id IN (
 );
 ```
 
-**לפני:**
+**Before:**
 
-![לפני עדכון 1](./Stage%20B/Screenshots/Update_1_Bef.png)
+![Before update 1](./Stage%20B/Screenshots/Update_1_Bef.png)
 
-**אחרי:**
+**After:**
 
-![אחרי עדכון 1](./Stage%20B/Screenshots/Update_1_Aft.png)
+![After update 1](./Stage%20B/Screenshots/Update_1_Aft.png)
 
-### עדכון 2: ניקוי עונתי של זמינות BBQ
+### Update 2: Seasonal BBQ availability cleanup
 
-**מה היא עושה:** מגדיר is_available לערך False עבור כל הפריטים בקטגוריית BBQ שלא עודכנו למעלה משנתיים.
+**What it does:** sets is_available to False for all items in the BBQ category that have not been updated in over two years.
 
 ```sql
 UPDATE MENU_ITEM
@@ -538,17 +538,17 @@ WHERE category_id IN (SELECT category_id FROM MENU_CATEGORY WHERE category_name 
 AND added_date < CURRENT_DATE - INTERVAL '2 years';
 ```
 
-**לפני:**
+**Before:**
 
-![לפני עדכון 2](./Stage%20B/Screenshots/Update_2_Bef.png)
+![Before update 2](./Stage%20B/Screenshots/Update_2_Bef.png)
 
-**אחרי:**
+**After:**
 
-![אחרי עדכון 2](./Stage%20B/Screenshots/Update_2_Aft.png)
+![After update 2](./Stage%20B/Screenshots/Update_2_Aft.png)
 
-### עדכון 3: נרמול תיאורי יומן בוקר
+### Update 3: Normalize morning log descriptions
 
-**מה היא עושה:** ממלא אוטומטית תיאורי יומן ריקים בהערת "בדיקת מערכת בוקר שגרתית" סטנדרטית עבור כל העדכונים שבוצעו לפני 10:00 בבוקר.
+**What it does:** auto-fills empty log descriptions with a standard "Routine morning system check" note for every update made before 10:00 AM.
 
 ```sql
 UPDATE MENU_CHANGE_LOG
@@ -557,170 +557,170 @@ WHERE change_description IS NULL
 AND EXTRACT(HOUR FROM change_date) < 10;
 ```
 
-**לפני:**
+**Before:**
 
-![לפני עדכון 3](./Stage%20B/Screenshots/Update_3_Bef.png)
+![Before update 3](./Stage%20B/Screenshots/Update_3_Bef.png)
 
-**אחרי:**
+**After:**
 
-![אחרי עדכון 3](./Stage%20B/Screenshots/Update_3_Aft.png)
+![After update 3](./Stage%20B/Screenshots/Update_3_Aft.png)
 
 ---
 
-## 🛡 אילוצי מסד הנתונים ושינויים
+## 🛡️ Database Constraints and Changes
 
-### אילוץ 1: יחידות מידה סטנדרטיות
+### Constraint 1: Standard measurement units
 
-**מה הוא עושה:** משתמש ב-ALTER TABLE להגבלת עמודת ה-unit בטבלת Ingredient לרשימה מוגדרת מראש של יחידות קולינריות (ק"ג, גרם, מ"ל וכו'), ומונע שגיאות הקלדה בהזנת נתונים.
+**What it does:** uses ALTER TABLE to restrict the `unit` column of the Ingredient table to a predefined list of culinary units (kg, grams, ml, etc.), preventing typos on data entry.
 
 ```sql
 ALTER TABLE INGREDIENT ADD CONSTRAINT check_unit_standard
 CHECK (unit IN ('kg', 'grams', 'ml', 'liters', 'pieces', 'oz'));
 ```
 
-**בדיקת הפרה:**
+**Violation test:**
 
 ```sql
 INSERT INTO INGREDIENT (ingredient_name, unit)
 VALUES ('Test Ingredient', 'box');
 ```
 
-![שגיאת אילוץ 1](./Stage%20B/Screenshots/New_Constraint_1.png)
+![Constraint 1 error](./Stage%20B/Screenshots/New_Constraint_1.png)
 
-### אילוץ 2: תקרת מחיר בטיחותית (500$)
+### Constraint 2: Price safety cap ($500)
 
-**מה הוא עושה:** מיישם תקרת מחיר של $500 לכל פריט תפריט למניעת שגיאות הקלדה קטסטרופליות (למשל, $1000 במקום $10.00).
+**What it does:** enforces a $500 price ceiling for every menu item to prevent catastrophic typos (e.g., $1000 instead of $10.00).
 
 ```sql
 ALTER TABLE MENU_ITEM ADD CONSTRAINT check_max_price CHECK (price < 500);
 ```
 
-**בדיקת הפרה:**
+**Violation test:**
 
 ```sql
 INSERT INTO MENU_ITEM (item_name, price, is_available, added_date, category_id)
 VALUES ('Gold Burger', 650.00, TRUE, CURRENT_DATE, 1);
 ```
 
-![שגיאת אילוץ 2](./Stage%20B/Screenshots/New_Constraint_2.png)
+![Constraint 2 error](./Stage%20B/Screenshots/New_Constraint_2.png)
 
-### אילוץ 3: אורך מינימלי לשם פריט
+### Constraint 3: Minimum item-name length
 
-**מה הוא עושה:** מבטיח שכל שם מנה בטבלת `MENU_ITEM` מורכב מלפחות 3 תווים. זה מונע הזנת מציני מקום לא תיאוריים (כמו "א" או "TBD") ושומר על תפריט לקוחות מקצועי.
+**What it does:** ensures every dish name in `MENU_ITEM` is at least 3 characters long. This prevents non-descriptive placeholders (like "A" or "TBD") and keeps the customer menu professional.
 
 ```sql
 ALTER TABLE MENU_ITEM ADD CONSTRAINT check_item_name_length CHECK (LENGTH(item_name) >= 3);
 ```
 
-**בדיקת הפרה:**
+**Violation test:**
 
 ```sql
 INSERT INTO MENU_ITEM (item_name, price, is_available, added_date, category_id)
 VALUES ('A', 15.00, TRUE, CURRENT_DATE, 1);
 ```
 
-![שגיאת אילוץ 3](./Stage%20B/Screenshots/New_Constraint_3.png)
+![Constraint 3 error](./Stage%20B/Screenshots/New_Constraint_3.png)
 
-### אילוץ 4: אימות תאריך יומן היסטורי
+### Constraint 4: Historical log-date validation
 
-**מה הוא עושה:** מאמת שאף רשומה ב-`MENU_CHANGE_LOG` אינה מתוארכת לפני ה-1 בינואר 2020 (שנת השקת המערכת). זה שומר על שלמות היסטורית על ידי מניעת רישום יומנים עם תאריכים בלתי אפשריים בטעות.
+**What it does:** verifies that no `MENU_CHANGE_LOG` record is dated before January 1, 2020 (the system launch year). This preserves historical integrity by preventing logs with impossibly early dates from being recorded by mistake.
 
 ```sql
 ALTER TABLE MENU_CHANGE_LOG ADD CONSTRAINT check_valid_log_date
 CHECK (change_date >= '2020-01-01');
 ```
 
-**בדיקת הפרה:**
+**Violation test:**
 
 ```sql
 INSERT INTO MENU_CHANGE_LOG (change_description, change_date, menu_item_id)
 VALUES ('Legacy change', '1995-01-01', 1);
 ```
 
-![שגיאת אילוץ 4](./Stage%20B/Screenshots/New_Constraint_4.png)
+![Constraint 4 error](./Stage%20B/Screenshots/New_Constraint_4.png)
 
 ---
 
-## 🔄 בקרת טרנזקציות (Rollback & Commit)
+## 🔄 Transaction Control (Rollback & Commit)
 
-### 🔙 טרנזקציית ROLLBACK
+### 🔙 ROLLBACK transaction
 
-**מה היא עושה:** מדגימה את השימוש בפקודת ROLLBACK לביטול שינויים שבוצעו במהלך טרנזקציה. זה מבטיח שלמות נתונים על ידי מתן אפשרות למשתמשים להשליך שינויים שגויים או לא רצויים לפני שנשמרים לצמיתות במסד הנתונים. הדוגמה שלנו: סימולציה של שגיאת מנהל - עלייה בלתי מכוונת של $50 בכל התפריט.
+**What it does:** demonstrates using the ROLLBACK command to cancel changes made during a transaction. This ensures data integrity by letting users discard erroneous or unwanted changes before they are permanently saved. Our example: simulating an admin error — an unintended $50 increase across the whole menu.
 
 ```sql
--- שלב 1: בדיקת בסיס - צפייה במחירים המקוריים של 5 הפריטים הראשונים
+-- Step 1: Baseline check — view the original prices of the first 5 items
 SELECT menu_item_id, item_name, price
 FROM MENU_ITEM
 ORDER BY menu_item_id
 LIMIT 5;
 
--- שלב 2: התחלת הטרנזקציה
+-- Step 2: Start the transaction
 BEGIN;
 
--- שלב 3: סימולציית השגיאה (עלייה בלתי מכוונת במחיר)
+-- Step 3: Simulate the error (unintended price raise)
 UPDATE MENU_ITEM
 SET price = price + 50;
 
--- שלב 4: אימות המצב "המשונה"
--- המחירים כעת מנופחים.
+-- Step 4: Verify the "distorted" state
+-- Prices are now inflated.
 SELECT menu_item_id, item_name, price
 FROM MENU_ITEM
 ORDER BY menu_item_id
 LIMIT 5;
 
--- שלב 5: ביטול הטרנזקציה והחזרת השינויים
+-- Step 5: Cancel the transaction and revert the changes
 ROLLBACK;
 
--- שלב 6: אימות סופי - בדיקה שהמחירים חזרו לערכיהם המקוריים
+-- Step 6: Final check — verify prices are back to their original values
 SELECT menu_item_id, item_name, price
 FROM MENU_ITEM
 ORDER BY menu_item_id
 LIMIT 5;
 ```
 
-**מצב מקורי:** - _המחירים תקינים._
+**Original state:** - _prices are correct._
 
-![הוכחת Rollback](./Stage%20B/Screenshots/Rollback_1.png)
+![Rollback proof](./Stage%20B/Screenshots/Rollback_1.png)
 
-**מצב לאחר UPDATE (לפני ROLLBACK):** - _המחירים מנופחים._
+**State after UPDATE (before ROLLBACK):** - _prices are inflated._
 
-![הוכחת Rollback](./Stage%20B/Screenshots/Rollback_2.png)
+![Rollback proof](./Stage%20B/Screenshots/Rollback_2.png)
 
-**לאחר ROLLBACK:** - _המחירים חזרו לנורמה._
+**After ROLLBACK:** - _prices back to normal._
 
-![הוכחת Rollback](./Stage%20B/Screenshots/Rollback_3.png)
+![Rollback proof](./Stage%20B/Screenshots/Rollback_3.png)
 
-### ✅ טרנזקציית COMMIT
+### ✅ COMMIT transaction
 
-**מה היא עושה:** מדגימה את השימוש בפקודת COMMIT לשמירת שינויים שבוצעו במהלך טרנזקציה במסד הנתונים. הדוגמה שלנו: ההנהלה מיישמת התאמת +100 קלוריות קבועה לעדכונים תזונתיים.
+**What it does:** demonstrates using the COMMIT command to permanently save changes made during a transaction. Our example: management applies a permanent +100 calorie adjustment for nutritional updates.
 
 ```sql
--- שלב 1: בדיקת בסיס - צפייה בספירות קלוריות הנוכחיות של 5 הפריטים הראשונים
+-- Step 1: Baseline check — view current calorie counts of the first 5 items
 SELECT menu_item_id, item_name, calories
 FROM MENU_ITEM
 WHERE calories IS NOT NULL
 ORDER BY menu_item_id
 LIMIT 5;
 
--- שלב 2: התחלת הטרנזקציה
+-- Step 2: Start the transaction
 BEGIN;
 
--- שלב 3: החלת העדכון (התאמה תזונתית)
+-- Step 3: Apply the update (nutritional adjustment)
 UPDATE MENU_ITEM
 SET calories = calories + 100
 WHERE calories IS NOT NULL;
 
--- שלב 4: אימות המצב "המשונה" בתוך הטרנזקציה
+-- Step 4: Verify the "distorted" state inside the transaction
 SELECT menu_item_id, item_name, calories
 FROM MENU_ITEM
 WHERE calories IS NOT NULL
 ORDER BY menu_item_id
 LIMIT 5;
 
--- שלב 5: שמירת השינויים לצמיתות במסד הנתונים
+-- Step 5: Persist the changes permanently to the database
 COMMIT;
 
--- שלב 6: אימות סופי - אישור שהתאמת +100 הקלוריות נשמרת
+-- Step 6: Final check — confirm the +100 calories adjustment is persisted
 SELECT menu_item_id, item_name, calories
 FROM MENU_ITEM
 WHERE calories IS NOT NULL
@@ -728,136 +728,138 @@ ORDER BY menu_item_id
 LIMIT 5;
 ```
 
-**מצב מקורי:** - _ספירות קלוריות תקינות._
+**Original state:** - _calorie counts are correct._
 
-![הוכחת Commit](./Stage%20B/Screenshots/Commit_1.png)
+![Commit proof](./Stage%20B/Screenshots/Commit_1.png)
 
-**מצב לאחר UPDATE (לפני COMMIT):** - _ספירות קלוריות מוגדלות._
+**State after UPDATE (before COMMIT):** - _calorie counts increased._
 
-![הוכחת Commit](./Stage%20B/Screenshots/Commit_2.png)
+![Commit proof](./Stage%20B/Screenshots/Commit_2.png)
 
-**לאחר COMMIT:** - _השינויים נשמרו לצמיתות במסד הנתונים._
+**After COMMIT:** - _changes permanently saved to the database._
 
-![הוכחת Commit](./Stage%20B/Screenshots/Commit_3.png)
-
----
-
-## 💾 גיבוי ושחזור - שלב ב'
-
-גיבוי סופי של השלב בפורמט `.tar`.
-
-![גיבוי 2](./Stage%20B/Screenshots/Backup2.png)
+![Commit proof](./Stage%20B/Screenshots/Commit_3.png)
 
 ---
 
-# 🔗 שלב ג': אינטגרציה ומבטים
+## 💾 Backup and Restore - Stage B
 
-## 🧩 סקירת האינטגרציה
+Final backup of the stage in `.tar` format.
 
-בשלב זה ביצענו **אינטגרציה לפי שיטה א' (איחוד / Fusion)**. קיבלנו גיבוי של מערכת של זוג אחר – **מחלקת המטבח (Kitchen Operations)** – ואיחדנו אותה עם המערכת שלנו – **מחלקת ניהול התפריט (Menu Management)** – לכדי בסיס נתונים משולב אחד.
+![Backup 2](./Stage%20B/Screenshots/Backup2.png)
 
-שתי המחלקות משלימות זו את זו בעולם האמיתי: המחלקה שלנו מגדירה **אילו מנות קיימות** (תפריט, מתכונים, מרכיבים), ואילו מחלקת המטבח מתעדת את **הביצוע בפועל** (אילו טבחים הכינו מנות, באילו עמדות, ביקורות היגיינה). 
+---
 
-המערכת שהתקבלה כוללת **6 ישויות**:
+# 🔗 Stage C: Integration and Views
 
-| טבלה | תיאור |
+## 🧩 Integration Overview
+
+In this stage we performed an **integration using Method A (Fusion)**. We received a backup of another team's system — **Kitchen Operations** — and merged it with our own system — **Menu Management** — into a single unified database.
+
+The two departments complement each other in the real world: our department defines **which dishes exist** (menu, recipes, ingredients), while the Kitchen Operations department records the **actual execution** (which chefs prepared dishes, at which stations, hygiene inspections).
+
+The received system contains **6 entities**:
+
+| Table | Description |
 |---|---|
-| `kitchen_station` | עמדות עבודה במטבח |
-| `chef` | טבחים (כולל תאריך גיוס ושיוך לעמדה) |
-| `kitchen_order` | הזמנות מטבח |
-| `food_prep_log` | יומן הכנת מנות (20,000+ רשומות) |
-| `hygiene_inspection` | ביקורות היגיינה |
-| `preparation_task` | משימות הכנה |
+| `kitchen_station` | Kitchen work stations |
+| `chef` | Chefs (including hire date and station assignment) |
+| `kitchen_order` | Kitchen orders |
+| `food_prep_log` | Food preparation log (20,000+ records) |
+| `hygiene_inspection` | Hygiene inspections |
+| `preparation_task` | Preparation tasks |
 
 ---
 
-## 🔄 אלגוריתם הינדוס לאחור
+## 🔄 Reverse Engineering Algorithm
 
-מתוך הגיבוי שקיבלנו (קובץ `.sql` עם פקודות `CREATE TABLE` ונתונים) שחזרנו את ה-DSD, וממנו ביצענו **הינדוס לאחור (Reverse Engineering)** כדי לקבל את ה-ERD. האלגוריתם:
+From the received backup (a `.sql` file with `CREATE TABLE` statements and data) we reconstructed the DSD, and from it performed **Reverse Engineering** to produce the ERD. The algorithm:
 
 ```
-קלט  : אוסף טבלאות עם עמודות, מפתחות ראשיים (PK) ומפתחות זרים (FK).
-פלט  : תרשים ERD (ישויות, מאפיינים, קשרים, מונים).
+INPUT  : set of tables with columns, primary keys (PK) and foreign keys (FK).
+OUTPUT : ERD diagram (entities, attributes, relationships, cardinalities).
 
-שלב 1 — סיווג כל טבלה:
-  (א) טבלת קשר (M:N):
-       אם ה-PK מורכב כולו מ-FK (שני FK או יותר)
-       => אין זו ישות, אלא קשר M:N.
-  (ב) ישות חלשה:
-       אם ה-PK כולל FK לטבלה אחרת (מפתח מושאל חלקית)
-       => ישות חלשה, מחוברת בקשר מזהה.
-  (ג) ישות חזקה:
-       אחרת (PK = מזהה עצמאי) => ישות חזקה.
+STEP 1 — Classify each table:
+  (a) Associative table (M:N):
+       IF the PK is composed entirely of FKs (two or more FKs)
+       => NOT an entity, but an M:N relationship.
+  (b) Weak entity:
+       IF the PK includes an FK to another table (partially borrowed key)
+       => weak entity, connected via an identifying relationship.
+  (c) Strong entity:
+       OTHERWISE (PK = own standalone identifier) => strong entity.
 
-שלב 2 — יצירת ישות לכל טבלה מסוג (ב) ו-(ג).
-        העמודות שאינן FK הופכות למאפיינים; ה-PK הופך למזהה.
+STEP 2 — Create one entity per table of type (b) or (c).
+        Non-FK columns become attributes; the PK becomes the identifier.
 
-שלב 3 — טיפול ב-FK שאינם חלק מה-PK:
-        כל FK = קשר 1:N. צד "1" = הטבלה המוצבעת; צד "N" = הטבלה עם ה-FK.
+STEP 3 — Handle FKs that are not part of the PK:
+        Each FK = a 1:N relationship. "1" side = referenced table;
+        "N" side = table holding the FK.
 
-שלב 4 — טיפול בטבלאות קשר (1א):
-        יצירת קשר M:N בין הישויות; עמודות שנותרו = מאפייני הקשר.
+STEP 4 — Handle associative tables (1a):
+        Create an M:N relationship between the referenced entities;
+        remaining columns become attributes of the relationship.
 
-שלב 5 — קביעת מונים / השתתפות:
-        FK NOT NULL => השתתפות מלאה.  FK nullable => השתתפות חלקית.
-        FK UNIQUE  => הקשר הופך ל-1:1.
+STEP 5 — Determine cardinality / participation:
+        FK NOT NULL => total participation. FK nullable => partial participation.
+        FK UNIQUE   => the relationship becomes 1:1.
 
-שלב 6 — מתן שם משמעותי (פועל) לכל קשר.
+STEP 6 — Give each relationship a meaningful (verb) name.
 ```
 
-**תוצאת היישום:** בכל 6 הטבלאות של המחלקה שהתקבלה ה-PK הוא מזהה עצמאי, אין PK המורכב מ-FK ואין PK מושאל. לכן המסקנה: **6 ישויות חזקות המחוברות ב-7 קשרי 1:N**, ללא קשרי M:N וללא ישויות חלשות (בניגוד למערכת שלנו, שבה קיימת ישות חלשה `RECIPE` וטבלת קשר `RECIPE_INGREDIENT`).
+**Applied result:** in all 6 tables of the received department, the PK is a standalone identifier — no PK composed of FKs and no borrowed PK. Conclusion: **6 strong entities connected by 7 one-to-many relationships**, with no M:N and no weak entities (unlike our own system, which contains the weak entity `RECIPE` and the associative table `RECIPE_INGREDIENT`).
 
 ---
 
-## 🖼 דיאגרמות שלב ג'
+## 🖼️ Stage C Diagrams
 
-**DSD של האגף החדש (מטבח):**
+**DSD of the new department (Kitchen):**
 
-![DSD מטבח](./Stage%20C/DSD_kitchen_received.png)
+![Kitchen DSD](./Stage%20C/DSD_kitchen_received.png)
 
-**ERD של האגף החדש (תוצאת ההינדוס לאחור):**
+**ERD of the new department (reverse-engineering result):**
 
-![ERD מטבח](./Stage%20C/ERD_kitchen_received.png)
+![Kitchen ERD](./Stage%20C/ERD_kitchen_received.png)
 
-**ERD משותף (לאחר האינטגרציה - 12 ישויות):**
+**Integrated ERD (after merging — 12 entities):**
 
-![ERD משותף](./Stage%20C/ERD_integrated.png)
+![Integrated ERD](./Stage%20C/ERD_integrated.png)
 
-**DSD לאחר האינטגרציה:**
+**DSD after integration:**
 
-![DSD משולב](./Stage%20C/DSD_after_integration.png)
-
----
-
-## 🧠 החלטות בשלב האינטגרציה
-
-1. **נקודת החיבור = `MENU_ITEM`.** שתי המחלקות חולקות את המושג "מנה". בטבלת `food_prep_log` שהתקבלה, העמודה `menu_item_id` הייתה מספר חופשי **ללא FK** שהצביע על מנה שלא קיימת אצלם. זוהי נקודת החיבור הסמנטית היחידה והטבעית.
-2. **אין מיזוג ישויות.** המחלקות משלימות (עיצוב תפריט מול ביצוע במטבח) ולא חופפות, לכן כל 12 הישויות נשמרות.
-3. **אין התנגשות שמות.** הטבלאות שלנו (`menu_*`, `recipe*`, `ingredient`) והטבלאות שלהם (`kitchen_*`, `chef`, `food_prep_log` וכו') בעלות שמות שונים – אין צורך בשינוי שם.
-4. **`kitchen_order.order_id` נשאר מאפיין חופשי.** הוא מצביע על הזמנת לקוח, מושג שאינו קיים באף אחת מהמחלקות – לכן אין גשר אפשרי מצד זה.
-5. **שיטות יצירת מפתחות נשמרות.** הטבלאות שלנו משתמשות ב-`SERIAL` ושלהם ב-`GENERATED BY DEFAULT AS IDENTITY` – כל אחת נשמרת כפי שהיא.
-6. **התאמת נתונים (Reconciliation).** נדרש שכל `menu_item_id` ב-`food_prep_log` יצביע על מנה קיימת ב-`MENU_ITEM` שלנו, אחרת יצירת ה-FK תיכשל. בדיקה: `MENU_ITEM` שלנו מכיל מזהים `1..500`, ואילו `food_prep_log.menu_item_id` נע בטווח `1..100` בלבד. לכן **כל ההפניות תקינות** ולא נדרשה התאמה – שאילתת האימות החזירה `orphan_menu_item_refs = 0`.
-7. **ייצוג הקשר 1:1 בין `RECIPE` ל-`MENU_ITEM`.** הקשר 1:1 בין `RECIPE` ל-`MENU_ITEM` ממומש במציאות עם המפתח הזר `menu_item_id` בטבלת `RECIPE` (מוגדר `NOT NULL UNIQUE`). בכלי ERDPlus, עקב מגבלת הכלי, אותו קשר מוצג עם המפתח הזר בצד של `MENU_ITEM` – שתי הצורות שקולות לחלוטין עבור קשר 1:1, ומייצגות את אותו אילוץ "אחד-לאחד".
+![Integrated DSD](./Stage%20C/DSD_after_integration.png)
 
 ---
 
-## ⚙ תהליך האינטגרציה והפקודות
+## 🧠 Integration Decisions
 
-האינטגרציה בוצעה בשני שלבים, **ללא יצירה מחדש של אף טבלה קיימת** (כנדרש):
+1. **Junction point = `MENU_ITEM`.** Both departments share the concept of a "dish". In the received `food_prep_log` table, the `menu_item_id` column was a free integer **without an FK**, pointing at a dish that did not exist on their side. This is the only natural and semantic junction point.
+2. **No entity merging.** The departments are complementary (menu design vs. kitchen execution), not overlapping, so all 12 entities are kept.
+3. **No name collisions.** Our tables (`menu_*`, `recipe*`, `ingredient`) and theirs (`kitchen_*`, `chef`, `food_prep_log`, etc.) have distinct names — no renaming needed.
+4. **`kitchen_order.order_id` stays a free attribute.** It references a customer order, a concept absent from both departments — so no bridge is possible on that side.
+5. **Key-generation strategies preserved.** Our tables use `SERIAL`, theirs use `GENERATED BY DEFAULT AS IDENTITY` — each kept as is.
+6. **Data reconciliation.** Every `menu_item_id` in `food_prep_log` must reference an existing row in our `MENU_ITEM`, otherwise the FK creation would fail. Check: our `MENU_ITEM` contains ids `1..500`, while `food_prep_log.menu_item_id` ranges only within `1..100`. Therefore **all references are valid** and no reconciliation was required — the verification query returned `orphan_menu_item_refs = 0`.
+7. **Representing the 1:1 relationship between `RECIPE` and `MENU_ITEM`.** The 1:1 between `RECIPE` and `MENU_ITEM` is implemented in reality with the foreign key `menu_item_id` in the `RECIPE` table (declared `NOT NULL UNIQUE`). In the ERDPlus tool, due to a tool limitation, the same relationship is shown with the foreign key on the `MENU_ITEM` side — both forms are fully equivalent for a 1:1 relationship, expressing the same "one-to-one" constraint.
 
-**1. שחזור הגיבוי שהתקבל אל תוך בסיס הנתונים הקיים.** הקובץ המקורי היה בקידוד UTF-16 והכיל פקודות `OWNER TO "myUser"` (תפקיד שאינו קיים אצלנו). לכן המרנו אותו ל-UTF-8 והסרנו את שורות ה-`OWNER`, ואז שחזרנו:
+---
+
+## ⚙️ Integration Process and Commands
+
+The integration was done in two steps, **without recreating any existing table** (as required):
+
+**1. Restore the received backup into the existing database.** The original file was UTF-16 encoded and contained `OWNER TO "myUser"` commands (a role that does not exist on our side). We therefore converted it to UTF-8 and removed the `OWNER` lines, then restored:
 
 ```bash
 docker cp backup_kitchen_utf8.sql PostgreSQL_DB:/tmp/kitchen.sql
 docker exec PostgreSQL_DB psql -U MyUser -d DB5786David -f /tmp/kitchen.sql
 ```
 
-לאחר השחזור התקבלו **12 טבלאות** המתקיימות זו לצד זו (6 תפריט + 6 מטבח), כולל `food_prep_log` עם 20,010 רשומות.
+After the restore we had **12 tables** sitting side by side (6 menu + 6 kitchen), including `food_prep_log` with 20,010 records.
 
-**2. הרצת `Integrate.sql`** – יצירת **הגשר** באמצעות פקודות `ALTER TABLE` בלבד:
+**2. Run `Integrate.sql`** — create the **bridge** using `ALTER TABLE` commands only:
 
 ```sql
--- הפיכת menu_item_id ל-FK אמיתי המצביע על התפריט שלנו
+-- Turn menu_item_id into a real FK pointing at our menu
 ALTER TABLE food_prep_log
     ADD CONSTRAINT fk_food_prep_log_menu_item
     FOREIGN KEY (menu_item_id) REFERENCES menu_item (menu_item_id)
@@ -868,19 +870,19 @@ ALTER TABLE food_prep_log ALTER COLUMN menu_item_id SET NOT NULL;
 CREATE INDEX idx_food_prep_log_menu_item ON food_prep_log (menu_item_id);
 ```
 
-נבחר `ON DELETE CASCADE` לעקביות עם טבלת היומן הקיימת שלנו (`menu_change_log`): כאשר מנה נמחקת מהתפריט, גם רשומות ההכנה הקשורות אליה במטבח נמחקות.
+`ON DELETE CASCADE` was chosen for consistency with our existing log table (`menu_change_log`): when a dish is deleted from the menu, the related kitchen preparation records are deleted as well.
 
-**אימות לאחר האינטגרציה:** כל 12 הטבלאות קיימות, והאילוץ `fk_food_prep_log_menu_item` נוצר בהצלחה. בנוסף, **כל שאילתות שלב ב' הורצו מחדש על בסיס הנתונים המשולב ופעלו ללא תקלות** (8 שאילתות SELECT + 3 DELETE + 3 UPDATE, האחרונות בתוך טרנזקציה עם ROLLBACK כדי לא לשנות נתונים).
+**Post-integration verification:** all 12 tables exist, and the constraint `fk_food_prep_log_menu_item` was successfully created. In addition, **all Stage B queries were re-run on the integrated database and executed without errors** (8 SELECT queries + 3 DELETE + 3 UPDATE, the latter inside a transaction with ROLLBACK to avoid modifying data).
 
 ---
 
-## 👁 מבטים
+## 👁️ Views
 
-נכתבו **שני מבטים**, אחד מנקודת המבט של כל מחלקה מקורית. שני המבטים משלבים 3 טבלאות, והמבט הראשון מנצל את **גשר האינטגרציה**.
+**Two views** were written, one from the perspective of each original department. Both views combine 3 tables, and the first exploits **the integration bridge**.
 
-### מבט 1 (נקודת מבט: ניהול התפריט) — `v_menu_kitchen_activity`
+### View 1 (Menu-management perspective) — `v_menu_kitchen_activity`
 
-**תיאור:** עבור כל מנה בתפריט, המבט מציג כיצד המטבח משתמש בה בפועל – כמה פעמים הוכנה, זמן ההכנה הממוצע ותאריך ההכנה האחרון, יחד עם הקטגוריה והמחיר. שימוש ב-`LEFT JOIN` כך שגם מנות שמעולם לא הוכנו מופיעות (עם 0). משלב את `menu_item` + `menu_category` + `food_prep_log` (הגשר).
+**Description:** for every menu dish, the view shows how the kitchen actually uses it — how many times it was prepared, the average preparation time and the last preparation date, together with category and price. Uses `LEFT JOIN` so dishes that were never prepared still appear (with 0). Combines `menu_item` + `menu_category` + `food_prep_log` (the bridge).
 
 ```sql
 CREATE OR REPLACE VIEW v_menu_kitchen_activity AS
@@ -894,7 +896,7 @@ LEFT JOIN food_prep_log fpl ON fpl.menu_item_id = mi.menu_item_id
 GROUP BY mi.menu_item_id, mi.item_name, mc.category_name, mi.price, mi.is_available;
 ```
 
-**שליפת `SELECT *` (10 רשומות):**
+**`SELECT *` sample (10 rows):**
 
 ```text
  menu_item_id |          item_name          |        category_name        | price  | is_available | times_prepared | avg_prep_time | last_prepared
@@ -911,7 +913,7 @@ GROUP BY mi.menu_item_id, mi.item_name, mc.category_name, mi.price, mi.is_availa
            10 | Chambord Royal 10           | Savory Breakfast Options 28 |  61.98 | f            |            184 |          59.7 | 2026-02-27
 ```
 
-**שאילתא 1 על המבט — 10 המנות המוכנות ביותר:**
+**Query 1 on the view — top 10 most-prepared dishes:**
 
 ```sql
 SELECT item_name, category_name, times_prepared, avg_prep_time
@@ -931,7 +933,7 @@ LIMIT 10;
  ...
 ```
 
-**שאילתא 2 על המבט — מנות זמינות שמעולם לא הוכנו (מועמדות להסרה מהתפריט):**
+**Query 2 on the view — available dishes that have never been prepared (removal candidates):**
 
 ```sql
 SELECT item_name, category_name, price
@@ -950,9 +952,9 @@ LIMIT 10;
  ...
 ```
 
-### מבט 2 (נקודת מבט: תפעול המטבח) — `v_chef_workload`
+### View 2 (Kitchen-operations perspective) — `v_chef_workload`
 
-**תיאור:** עבור כל טבח, המבט מציג את עומס העבודה שלו – העמדה המשויכת, סטטוס המשמרת, מספר ההכנות שתועדו וזמן ההכנה הממוצע. משלב את `chef` + `kitchen_station` + `food_prep_log`.
+**Description:** for every chef, the view shows their workload — assigned station, shift status, number of logged preparations and average preparation time. Combines `chef` + `kitchen_station` + `food_prep_log`.
 
 ```sql
 CREATE OR REPLACE VIEW v_chef_workload AS
@@ -966,7 +968,7 @@ LEFT JOIN food_prep_log fpl ON fpl.chef_id = c.chef_id
 GROUP BY c.chef_id, c.first_name, c.last_name, c.specialization, ks.station_name, c.is_on_shift;
 ```
 
-**שליפת `SELECT *` (10 רשומות):**
+**`SELECT *` sample (10 rows):**
 
 ```text
  chef_id |            chef_name            | specialization |   station_name   | is_on_shift | total_preparations | avg_prep_time
@@ -983,7 +985,7 @@ GROUP BY c.chef_id, c.first_name, c.last_name, c.specialization, ks.station_name
       10 | Hadlee Jeandillou               | Butcher        | Pastry Station   | t           |                382 |          61.1
 ```
 
-**שאילתא 1 על המבט — 10 הטבחים העמוסים ביותר:**
+**Query 1 on the view — top 10 busiest chefs:**
 
 ```sql
 SELECT chef_name, station_name, total_preparations, avg_prep_time
@@ -1003,7 +1005,7 @@ LIMIT 10;
  ...
 ```
 
-**שאילתא 2 על המבט — עומס כולל לפי עמדה (מספר טבחים וסך ההכנות):**
+**Query 2 on the view — total load by station (number of chefs and total preparations):**
 
 ```sql
 SELECT station_name, COUNT(*) AS chefs_count,
@@ -1027,40 +1029,40 @@ ORDER BY station_total_preparations DESC;
 
 ---
 
-## 💾 גיבוי - שלב ג'
+## 💾 Backup - Stage C
 
-גיבוי מעודכן של בסיס הנתונים **המשולב** (12 טבלאות + הגשר) נשמר בפורמט `.tar` בשם `backup3`.
+An updated backup of the **integrated** database (12 tables + the bridge) was saved in `.tar` format under the name `backup3`.
 
 ```bash
 docker exec PostgreSQL_DB pg_dump -U MyUser -d DB5786David -F t -f /tmp/backup3.tar
 ```
 
-![גיבוי 3](./Stage%20C/Screenshots/Backup3.png)
+![Backup 3](./Stage%20C/Screenshots/Backup3.png)
 
 ---
 
-# 🧬 שלב ד': תכנות (PL/pgSQL)
+# 🧬 Stage D: Programming (PL/pgSQL)
 
-## 💡 סקירת התכנות
+## 💡 Programming Overview
 
-בשלב זה כתבנו תוכניות PL/pgSQL על בסיס הנתונים **המורחב** (12 הטבלאות משלב ג'). נכתבו **2 פונקציות, 2 פרוצדורות, 2 טריגרים (אחד לפחות על UPDATE) ו-2 תוכניות ראשיות** המזמנות כל אחת פונקציה ופרוצדורה. התוכניות מנצלות את גשר האינטגרציה (`food_prep_log.menu_item_id → menu_item`) ומשלבות את כל אלמנטי התכנות הנדרשים: **קורסור implicit ו-explicit, החזרת Ref Cursor, פקודות DML, הסתעפויות, לולאות, חריגות (Exception) ורשומות (Records)**.
+In this stage we wrote PL/pgSQL programs on the **extended** database (the 12 tables from Stage C). We wrote **2 functions, 2 procedures, 2 triggers (at least one on UPDATE) and 2 main programs** each calling one function and one procedure. The programs exploit the integration bridge (`food_prep_log.menu_item_id → menu_item`) and combine every required programming element: **implicit and explicit cursors, returning a Ref Cursor, DML commands, branching, loops, exceptions, and records**.
 
-| קובץ | סוג | אלמנטים עיקריים |
+| File | Type | Main elements |
 |---|---|---|
-| `fn_menu_item_kitchen_stats.sql` | פונקציה | Record, implicit cursor, הסתעפות, Exception |
-| `fn_get_chef_preparations.sql` | פונקציה | Ref Cursor, Exception |
-| `sp_apply_category_price_increase.sql` | פרוצדורה | DML (UPDATE), הסתעפות, Exception |
-| `sp_archive_old_prep_logs.sql` | פרוצדורה | Explicit cursor, לולאה, DML (DELETE), Exception |
-| `trg_log_price_change.sql` | טריגר (UPDATE) | DML (INSERT), הסתעפות, OLD/NEW |
-| `trg_maintain_times_prepared.sql` | טריגר (INSERT/DELETE) | הסתעפות TG_OP, DML (UPDATE) |
-| `main_program_1.sql` | תוכנית ראשית | מזמנת פרוצדורה + פונקציה |
-| `main_program_2.sql` | תוכנית ראשית | מזמנת פרוצדורה + פונקציה (Ref Cursor) |
+| `fn_menu_item_kitchen_stats.sql` | Function | Record, implicit cursor, branching, Exception |
+| `fn_get_chef_preparations.sql` | Function | Ref Cursor, Exception |
+| `sp_apply_category_price_increase.sql` | Procedure | DML (UPDATE), branching, Exception |
+| `sp_archive_old_prep_logs.sql` | Procedure | Explicit cursor, loop, DML (DELETE), Exception |
+| `trg_log_price_change.sql` | Trigger (UPDATE) | DML (INSERT), branching, OLD/NEW |
+| `trg_maintain_times_prepared.sql` | Trigger (INSERT/DELETE) | TG_OP branching, DML (UPDATE) |
+| `main_program_1.sql` | Main program | Calls a procedure + a function |
+| `main_program_2.sql` | Main program | Calls a procedure + a function (Ref Cursor) |
 
 ---
 
-## 🔧 שינוי טבלאות - AlterTable
+## 🔧 Table Changes - AlterTable
 
-לצורך התוכניות הוספנו עמודת מונה `times_prepared` לטבלת `menu_item`, המתוחזקת אוטומטית על ידי הטריגר `trg_maintain_times_prepared`. כל השינויים נשמרו בקובץ `AlterTable.sql`:
+For the programs we added a `times_prepared` counter column to the `menu_item` table, automatically maintained by the trigger `trg_maintain_times_prepared`. All changes were saved in `AlterTable.sql`:
 
 ```sql
 ALTER TABLE menu_item ADD COLUMN IF NOT EXISTS times_prepared INTEGER NOT NULL DEFAULT 0;
@@ -1072,15 +1074,15 @@ SET times_prepared = COALESCE((SELECT COUNT(*) FROM food_prep_log f
 ALTER TABLE menu_item ADD CONSTRAINT chk_times_prepared_non_negative CHECK (times_prepared >= 0);
 ```
 
-הרצה: `ALTER TABLE` + `UPDATE 500` (אכלוס המונה לכל 500 הפריטים).
+Execution: `ALTER TABLE` + `UPDATE 500` (populating the counter for all 500 items).
 
 ---
 
-## ⚙ פונקציות
+## ⚙️ Functions
 
-### פונקציה 1 — `fn_menu_item_kitchen_stats(p_menu_item_id)`
+### Function 1 — `fn_menu_item_kitchen_stats(p_menu_item_id)`
 
-**תיאור:** עבור פריט תפריט נתון, מחזירה "כרטיס" המשלב נתוני תפריט (שם, קטגוריה, מחיר) עם נתוני מטבח (כמה פעמים הוכן, זמן הכנה ממוצע) ותווית פופולריות מחושבת. משתמשת ב-**Record**, ב-**implicit cursor** (SELECT INTO), ב-**הסתעפות** לקביעת הפופולריות, וזורקת **Exception** אם הפריט אינו קיים.
+**Description:** for a given menu item, returns a "fact sheet" combining menu data (name, category, price) with kitchen data (how many times prepared, average preparation time) and a computed popularity label. Uses a **Record**, an **implicit cursor** (SELECT INTO), **branching** to set popularity, and raises an **Exception** if the item does not exist.
 
 ```sql
 CREATE OR REPLACE FUNCTION fn_menu_item_kitchen_stats(p_menu_item_id INTEGER)
@@ -1112,7 +1114,7 @@ BEGIN
 END; $$;
 ```
 
-**הוכחת הרצה — קריאה תקינה:**
+**Proof of execution — normal call:**
 ```text
 SELECT * FROM fn_menu_item_kitchen_stats(1);
 
@@ -1121,7 +1123,7 @@ SELECT * FROM fn_menu_item_kitchen_stats(1);
  Table Cloth 90x90 White 1 | Dips & Spreads 68 | 107.77 |            209 |          58.7 | High
 ```
 
-**הוכחת הרצה — זריקת חריגה (פריט לא קיים):**
+**Proof of execution — exception raised (item does not exist):**
 ```text
 SELECT * FROM fn_menu_item_kitchen_stats(999999);
 
@@ -1129,9 +1131,9 @@ ERROR:  Menu item 999999 does not exist
 CONTEXT: PL/pgSQL function fn_menu_item_kitchen_stats(integer) line 21 at RAISE
 ```
 
-### פונקציה 2 — `fn_get_chef_preparations(p_chef_id)`
+### Function 2 — `fn_get_chef_preparations(p_chef_id)`
 
-**תיאור:** מחזירה **Ref Cursor** על כל ההכנות שתועדו על ידי טבח נתון, מועשר בשמות המנות (גשר מטבח↔תפריט). זורקת **Exception** אם הטבח אינו קיים.
+**Description:** returns a **Ref Cursor** over every preparation logged by a given chef, enriched with the dish names (kitchen↔menu bridge). Raises an **Exception** if the chef does not exist.
 
 ```sql
 CREATE OR REPLACE FUNCTION fn_get_chef_preparations(p_chef_id INTEGER)
@@ -1154,10 +1156,10 @@ BEGIN
 END; $$;
 ```
 
-**הוכחת הרצה (באותה טרנזקציה):**
+**Proof of execution (in the same transaction):**
 ```text
 BEGIN;
-SELECT fn_get_chef_preparations(1);   -- מחזיר 'chef_prep_cursor'
+SELECT fn_get_chef_preparations(1);   -- returns 'chef_prep_cursor'
 FETCH 5 IN chef_prep_cursor;
 
  log_id |            item_name            | preparation_time | prep_date
@@ -1171,11 +1173,11 @@ FETCH 5 IN chef_prep_cursor;
 
 ---
 
-## ⚙ פרוצדורות
+## ⚙️ Procedures
 
-### פרוצדורה 1 — `sp_apply_category_price_increase(p_category_id, p_percent)`
+### Procedure 1 — `sp_apply_category_price_increase(p_category_id, p_percent)`
 
-**תיאור:** מעלה את מחירי כל פריטי קטגוריה נתונה באחוז מסוים. כוללת **ולידציה + הסתעפות + Exception** (אחוז לא תקין / קטגוריה לא קיימת), פקודת **DML (UPDATE)**, ומדווחת כמה שורות עודכנו. כל עדכון מחיר מפעיל גם את הטריגר `trg_log_price_change`.
+**Description:** raises the prices of every item in a given category by a given percent. Includes **validation + branching + Exception** (invalid percent / nonexistent category), a **DML (UPDATE)** command, and reports how many rows were updated. Every price update also fires the `trg_log_price_change` trigger.
 
 ```sql
 CREATE OR REPLACE PROCEDURE sp_apply_category_price_increase(
@@ -1198,7 +1200,7 @@ BEGIN
 END; $$;
 ```
 
-**הוכחת הרצה (כולל הוכחת הטריגר `trg_log_price_change` שנכנס לפעולה):**
+**Proof of execution (also showing the `trg_log_price_change` trigger kicking in):**
 ```text
 CALL sp_apply_category_price_increase(68, 10);
 NOTICE:  Applied 10 percent increase to 3 item(s) in category "Dips & Spreads 68"
@@ -1206,13 +1208,13 @@ NOTICE:  Applied 10 percent increase to 3 item(s) in category "Dips & Spreads 68
 SELECT change_description FROM menu_change_log WHERE menu_item_id=1 ORDER BY change_id DESC LIMIT 2;
           change_description
 --------------------------------------
- Price changed from 107.77 to 118.55     <-- נוצר אוטומטית על ידי הטריגר
+ Price changed from 107.77 to 118.55     <-- auto-created by the trigger
  Changed display name on digital menu
 ```
 
-### פרוצדורה 2 — `sp_archive_old_prep_logs(p_cutoff_date)`
+### Procedure 2 — `sp_archive_old_prep_logs(p_cutoff_date)`
 
-**תיאור:** מוחקת (מארכבת) את כל רשומות `food_prep_log` הישנות מתאריך חתך, באמצעות **קורסור explicit** המוגדר `FOR UPDATE`, **לולאה**, ופקודת **DML (DELETE ... WHERE CURRENT OF)**. כוללת **Exception block** עם re-raise. כל מחיקה מפעילה את הטריגר `trg_maintain_times_prepared`.
+**Description:** deletes (archives) every `food_prep_log` record older than a cutoff date, using an **explicit cursor** declared `FOR UPDATE`, a **loop**, and a **DML (DELETE ... WHERE CURRENT OF)** command. Includes an **Exception block** with re-raise. Each deletion fires the `trg_maintain_times_prepared` trigger.
 
 ```sql
 CREATE OR REPLACE PROCEDURE sp_archive_old_prep_logs(p_cutoff_date DATE)
@@ -1241,7 +1243,7 @@ EXCEPTION WHEN OTHERS THEN
 END; $$;
 ```
 
-**הוכחת הרצה (בתוך טרנזקציה עם ROLLBACK כדי לא לפגוע בנתונים):**
+**Proof of execution (inside a transaction with ROLLBACK to avoid altering the data):**
 ```text
 BEGIN;
 CALL sp_archive_old_prep_logs(DATE '2025-02-01');
@@ -1251,11 +1253,11 @@ ROLLBACK;
 
 ---
 
-## ⚡ טריגרים
+## ⚡ Triggers
 
-### טריגר 1 — `trg_log_price_change` (AFTER UPDATE על `menu_item`)
+### Trigger 1 — `trg_log_price_change` (AFTER UPDATE on `menu_item`)
 
-**תיאור:** טריגר החובה על UPDATE. בכל פעם שמחיר פריט תפריט מתעדכן, נרשמת אוטומטית שורת תיעוד ב-`menu_change_log` (מחיר ישן → חדש). משתמש ב-**הסתעפות** (רק כשהמחיר באמת השתנה), ב-**OLD/NEW**, ובפקודת **DML (INSERT)**.
+**Description:** the mandatory UPDATE trigger. Every time a menu item's price is updated, a tracking row is automatically written to `menu_change_log` (old price → new). Uses **branching** (only when the price actually changed), **OLD/NEW**, and a **DML (INSERT)** command.
 
 ```sql
 CREATE OR REPLACE FUNCTION trg_fn_log_price_change()
@@ -1273,13 +1275,13 @@ CREATE TRIGGER trg_log_price_change AFTER UPDATE ON menu_item
 FOR EACH ROW EXECUTE FUNCTION trg_fn_log_price_change();
 ```
 
-**הוכחת הרצה:** ראו את פלט פרוצדורה 1 לעיל — לאחר עדכון המחיר, נוצרה אוטומטית הרשומה `Price changed from 107.77 to 118.55` בטבלת `menu_change_log`. אימות במסד הנתונים (pgAdmin): השורה החדשה (`change_id 20005`) נוצרה על ידי הטריגר עם תאריך היום, ללא כתיבה ידנית.
+**Proof of execution:** see the Procedure 1 output above — after the price update, the row `Price changed from 107.77 to 118.55` was automatically created in `menu_change_log`. Database verification (pgAdmin): the new row (`change_id 20005`) was created by the trigger with today's date, without any manual write.
 
-![הוכחת הטריגר - לוג שינוי מחיר אוטומטי](./Stage%20D/Screenshots/picture_2.png)
+![Trigger proof — automatic price-change log](./Stage%20D/Screenshots/picture_2.png)
 
-### טריגר 2 — `trg_maintain_times_prepared` (AFTER INSERT/DELETE על `food_prep_log`)
+### Trigger 2 — `trg_maintain_times_prepared` (AFTER INSERT/DELETE on `food_prep_log`)
 
-**תיאור:** מתחזק את המונה `menu_item.times_prepared` בסנכרון עם יומן המטבח: הכנה חדשה → 1+ ; מחיקת רשומה → 1-. משתמש ב-**הסתעפות על `TG_OP`** ובפקודת **DML (UPDATE)**.
+**Description:** keeps the `menu_item.times_prepared` counter in sync with the kitchen log: a new preparation → +1; a deleted record → −1. Uses **branching on `TG_OP`** and a **DML (UPDATE)** command.
 
 ```sql
 CREATE OR REPLACE FUNCTION trg_fn_maintain_times_prepared()
@@ -1301,23 +1303,23 @@ CREATE TRIGGER trg_maintain_times_prepared AFTER INSERT OR DELETE ON food_prep_l
 FOR EACH ROW EXECUTE FUNCTION trg_fn_maintain_times_prepared();
 ```
 
-**הוכחת הרצה (INSERT מגדיל את המונה, ואז ROLLBACK):**
+**Proof of execution (INSERT increases the counter, then ROLLBACK):**
 ```text
 BEGIN;
-SELECT times_prepared AS avant FROM menu_item WHERE menu_item_id=1;   -->  209
+SELECT times_prepared AS before FROM menu_item WHERE menu_item_id=1;   -->  209
 INSERT INTO food_prep_log (chef_id, menu_item_id, preparation_time, prep_date)
 VALUES (1,1,30,CURRENT_DATE);
-SELECT times_prepared AS apres FROM menu_item WHERE menu_item_id=1;    -->  210
+SELECT times_prepared AS after FROM menu_item WHERE menu_item_id=1;    -->  210
 ROLLBACK;
 ```
 
 ---
 
-## 🚀 תוכניות ראשיות
+## 🚀 Main Programs
 
-### תוכנית ראשית 1 — `main_program_1.sql`
+### Main program 1 — `main_program_1.sql`
 
-**תיאור:** מזמנת **פרוצדורה אחת + פונקציה אחת**: קודם `sp_apply_category_price_increase` (העלאת מחירי הקטגוריה של פריט 1 ב-10%), ואז `fn_menu_item_kitchen_stats` להצגת הכרטיס המעודכן של פריט 1.
+**Description:** calls **one procedure + one function**: first `sp_apply_category_price_increase` (raising the prices of item 1's category by 10%), then `fn_menu_item_kitchen_stats` to display the updated fact sheet of item 1.
 
 ```sql
 DO $$
@@ -1333,20 +1335,20 @@ BEGIN
 END; $$;
 ```
 
-**הוכחת הרצה:**
+**Proof of execution:**
 ```text
 NOTICE:  === MAIN PROGRAM 1 : item 1 (category 68) ===
 NOTICE:  Applied 10 percent increase to 3 item(s) in category "Dips & Spreads 68"
 NOTICE:  Item: Table Cloth 90x90 White 1 | Category: Dips & Spreads 68 | Price: 118.55 | Prepared 209 time(s) | Avg time: 58.7 | Popularity: High
 ```
 
-**אימות במסד הנתונים (pgAdmin):** המחיר של פריט 1 התעדכן ל-`118.55` (העלאה של 10% מ-107.77), והעמודה החדשה `times_prepared` מציגה 209 — הוכחה שהפרוצדורה והשינוי בסכמה אכן נשמרו בבסיס הנתונים.
+**Database verification (pgAdmin):** item 1's price was updated to `118.55` (a 10% raise from 107.77), and the new `times_prepared` column shows 209 — proof that the procedure and the schema change were actually persisted to the database.
 
-![הוכחת השינוי במסד הנתונים - מחיר ומונה ההכנות](./Stage%20D/Screenshots/picture_1.png)
+![Database-change proof — price and preparation counter](./Stage%20D/Screenshots/picture_1.png)
 
-### תוכנית ראשית 2 — `main_program_2.sql`
+### Main program 2 — `main_program_2.sql`
 
-**תיאור:** מזמנת **פרוצדורה אחת + פונקציה אחת**: קודם `sp_archive_old_prep_logs` (תאריך חתך ישן ובטוח), ואז צורכת את ה-**Ref Cursor** המוחזר מ-`fn_get_chef_preparations` ומדפיסה את 5 ההכנות הראשונות של טבח 1.
+**Description:** calls **one procedure + one function**: first `sp_archive_old_prep_logs` (a safe, old cutoff date), then consumes the **Ref Cursor** returned from `fn_get_chef_preparations` and prints chef 1's first 5 preparations.
 
 ```sql
 DO $$
@@ -1367,7 +1369,7 @@ BEGIN
 END; $$;
 ```
 
-**הוכחת הרצה:**
+**Proof of execution:**
 ```text
 NOTICE:  === MAIN PROGRAM 2 : archive old logs + chef #1 preparations ===
 NOTICE:  Archived (deleted) 0 preparation log(s) older than 2024-01-01
@@ -1381,74 +1383,74 @@ NOTICE:  Displayed 5 preparation(s) for chef #1
 
 ---
 
-## 💾 גיבוי - שלב ד'
+## 💾 Backup - Stage D
 
-גיבוי מעודכן של בסיס הנתונים (כולל עמודת `times_prepared`, הפונקציות, הפרוצדורות והטריגרים) נשמר בפורמט `.tar` בשם `backup4`.
+An updated backup of the database (including the `times_prepared` column, the functions, the procedures and the triggers) was saved in `.tar` format under the name `backup4`.
 
 ```bash
 docker exec PostgreSQL_DB pg_dump -U MyUser -d DB5786David -F t -f /tmp/backup4.tar
 ```
 
-![גיבוי 4](./Stage%20D/Screenshots/Backup4.png)
+![Backup 4](./Stage%20D/Screenshots/Backup4.png)
 
 ---
 
-# 🖥 שלב ה': ממשק גרפי (GUI)
+# 🖥️ Stage E: Graphical User Interface (GUI)
 
-## 🎯 סקירת הממשק הגרפי
+## 🎯 GUI Overview
 
-בשלב זה בנינו **אפליקציית שולחן עבודה** עם ממשק גרפי המתחברת לבסיס הנתונים המשולב (12 הטבלאות משלבים א'–ד'). האפליקציה מאפשרת גישה מלאה לכל הטבלאות עם **4 פעולות CRUD** (שליפה, הוספה, עדכון, מחיקה), וכן הרצת שאילתות משלב ב' ותוכניות (פונקציות/פרוצדורות) משלב ד' - הכל ישירות מתוך המסכים.
+In this stage we built a **desktop application** with a graphical interface connected to the integrated database (the 12 tables from Stages A–D). The app gives full access to every table with **4 CRUD operations** (read, create, update, delete), and also runs Stage B queries and Stage D programs (functions / procedures) directly from the screens.
 
-**עקרונות מרכזיים שמומשו:**
-- **לא מוצגים מזהים (ID).** בכל הטבלאות, במקום ערך של מפתח זר מוצג הערך שאליו הוא מצביע (לדוגמה במקום `category_id = 68` מוצג `"Dips & Spreads 68"`).
-- **עדכון (Update):** המשתמש בוחר רשומה (מספק את המפתח), המערכת **טוענת אוטומטית את שאר השדות**, ואז מעדכנים.
-- **מפתחות זרים נבחרים מרשימות נפתחות של שמות** (combobox), כך שלא צריך להכיר מזהים.
-- **תצוגה ידידותית** עם ערכת נושא כהה, כפתורים מעוצבים וסרגל ניווט.
+**Key principles implemented:**
+- **No IDs shown.** In every table, instead of a foreign-key value, the value it points to is displayed (e.g., instead of `category_id = 68`, `"Dips & Spreads 68"` is shown).
+- **Update flow:** the user selects a record (providing the key), the system **automatically loads the rest of the fields**, then the user edits and saves.
+- **Foreign keys are picked from name dropdowns** (combobox), so the user never needs to know internal ids.
+- **User-friendly display** with a dark theme, styled buttons and a navigation sidebar.
 
-## 🛠 כלים ודרך העבודה
+## 🛠️ Tools and Approach
 
-| רכיב | טכנולוגיה |
+| Component | Technology |
 |---|---|
-| שפה | **Python 3.11** |
-| ממשק גרפי | **customtkinter** (Tkinter מודרני - עיצוב כהה, פינות מעוגלות) |
-| חיבור לבסיס הנתונים | **psycopg2** (אל `localhost:5432`) |
+| Language | **Python 3.11** |
+| GUI | **customtkinter** (modern Tkinter — dark theme, rounded corners) |
+| Database connection | **psycopg2** (to `localhost:5432`) |
 
-**ארכיטקטורה (תיקיית `Stage E/app`):**
-- `main.py` - נקודת כניסה: מסך התחברות, לוח בקרה וניווט.
-- `db.py` - שכבת גישה לבסיס הנתונים (חיבור, שליפה, DML, קריאה לפרוצדורות).
-- `schema.py` - מטא-דאטה של 12 הטבלאות: עמודות, מפתחות, וכיצד להציג שמות במקום מפתחות זרים.
-- `crud_view.py` - **מסך CRUD גנרי אחד** שעובד לכל 12 הטבלאות (כולל פתרון מפתחות זרים לשמות וזרימת עדכון).
-- `programs_view.py` - מסך הרצת שאילתות שלב ב' ותוכניות שלב ד'.
+**Architecture (folder `Stage E/app`):**
+- `main.py` — entry point: login screen, dashboard and navigation.
+- `db.py` — database access layer (connection, fetch, DML, procedure calls).
+- `schema.py` — metadata for the 12 tables: columns, keys, and how to display names instead of foreign keys.
+- `crud_view.py` — **a single generic CRUD screen** that works for all 12 tables (including resolving foreign keys to names and the update flow).
+- `programs_view.py` — screen to run Stage B queries and Stage D programs.
 
-דרך העבודה: הממשק מבוסס על **מטא-דאטה** - כל טבלה מתוארת פעם אחת ב-`schema.py`, ומסך ה-CRUD הגנרי בונה אוטומטית את הרשת, הטפסים ורשימות המפתחות הזרים. כך כל 12 הטבלאות נתמכות בקוד אחיד.
+Working approach: the interface is **metadata-driven** — every table is described once in `schema.py`, and the generic CRUD screen automatically builds the grid, the forms, and the foreign-key dropdowns. That is how all 12 tables are supported with a single uniform codebase.
 
-## 📖 הוראות הפעלה
+## 📖 Running Instructions
 
-1. ודאו ש-Docker רץ ובסיס הנתונים פעיל: `docker compose up -d`.
-2. התקנת ספריות: `pip install -r requirements.txt` (מתוך `Stage E/app`).
-3. הרצה: `python main.py`.
-4. כניסה עם `MyUser` / `password` (אימות אמיתי מול PostgreSQL).
+1. Make sure Docker is running and the database is up: `docker compose up -d`.
+2. Install dependencies: `pip install -r requirements.txt` (inside `Stage E/app`).
+3. Run: `python main.py`.
+4. Log in with `MyUser` / `password` (actual PostgreSQL authentication).
 
-(הוראות מלאות בקובץ [`Stage E/HOW_TO_RUN.md`](./Stage%20E/HOW_TO_RUN.md).)
+(Full instructions in [`Stage E/HOW_TO_RUN.md`](./Stage%20E/HOW_TO_RUN.md).)
 
-## 📸 צילומי מסך של האפליקציה
+## 📸 Application Screenshots
 
-**מסך כניסה (Login):**
+**Login screen:**
 
-![מסך כניסה](./Stage%20E/Screenshots/login.png)
+![Login screen](./Stage%20E/Screenshots/login.png)
 
-**לוח בקרה - ניווט לכל הטבלאות:**
+**Dashboard — navigation to all tables:**
 
-![לוח בקרה](./Stage%20E/Screenshots/dashboard.png)
+![Dashboard](./Stage%20E/Screenshots/dashboard.png)
 
-**מסך טבלה (CRUD) - שימו לב: אין מזהים, והקטגוריה מוצגת כשם:**
+**Table screen (CRUD) — note: no ids visible, and the category is displayed as a name:**
 
-![מסך טבלה](./Stage%20E/Screenshots/menu_items.png)
+![Table screen](./Stage%20E/Screenshots/menu_items.png)
 
-**טופס עדכון - המשתמש בוחר רשומה והשדות נטענים אוטומטית:**
+**Update form — the user picks a record and the fields are loaded automatically:**
 
-![טופס עדכון](./Stage%20E/Screenshots/edit_form.png)
+![Update form](./Stage%20E/Screenshots/edit_form.png)
 
-**מסך Queries & Programs - שאילתות שלב ב' ותוכניות שלב ד':**
+**Queries & Programs screen — Stage B queries and Stage D programs:**
 
-![שאילתות ותוכניות](./Stage%20E/Screenshots/programs.png)
+![Queries and programs](./Stage%20E/Screenshots/programs.png)
